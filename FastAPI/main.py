@@ -51,3 +51,4 @@ def add_stud_new_value(new_data: newdata):
     return students
 
 
+# print(students)
