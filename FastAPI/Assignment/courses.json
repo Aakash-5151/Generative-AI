@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "c_name": "Python",
+        "credits": 4,
+        "instructor": "Rahul"
+    },
+    {
+        "id": 2,
+        "c_name": "Java",
+        "credits": 3,
+        "instructor": "Amit"
+    }
+]
