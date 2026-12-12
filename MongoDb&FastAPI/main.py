@@ -51,3 +51,11 @@ def update_euron_data(id:str, data: eurondata):
     if result.matched_count == 0:
         return {"message": "Data not found"}
     return {"message": "Data updated successfully"}
+
+@app.delete("euron/delete/{id}")
+async def delete_data(id: str, data: eurondata):
+    result = await euron_data.delete_one({"_id":ObjectId(id)}, {"$set": data.dict()})
+    if result.matched_count == 0:
+        return {"message": "Data not found"}
+    return {"message": "Data deleted successfully"}
+
