@@ -1,2 +1,4 @@
 .env
 pass.txt
+__pycache__/
+myenv/

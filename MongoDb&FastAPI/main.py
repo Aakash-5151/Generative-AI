@@ -1,7 +1,9 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
-from motor.motor_asyncio import AsyncIOMotorClient
-from bson import ObjectId
+from fastapi import FastAPI # Fastapi is a modern, fast (high-performance), 
+                            # web framework for building APIs with Python 3.6+ based on standard Python type hints.
+                            
+from pydantic import BaseModel # Pydantic is a data validation and settings management library for Python.
+from motor.motor_asyncio import AsyncIOMotorClient  # pyright: ignore[reportMissingImports]
+from bson import ObjectId  # pyright: ignore[reportMissingImports]
 import os
 
 from dotenv import load_dotenv
@@ -14,7 +16,7 @@ client =AsyncIOMotorClient(mongo_uri)
 db = client["EuronDB"]
 euron_data = db["Table1"]
 
-app = FastAPI()
+app = FastAPI() # this is the insatance of the FastAPI class
 
 class eurondata(BaseModel):
     name: str
@@ -43,4 +45,9 @@ async def ger_euron_data():
         items.append(euron_helper(doc))
     return items
     
-    
+@app.put("euron/update/{id}")
+def update_euron_data(id:str, data: eurondata):
+    result = euron_data.update_one({"_id": ObjectId(id)}, {"$set": data.dict()})
+    if result.matched_count == 0:
+        return {"message": "Data not found"}
+    return {"message": "Data updated successfully"}
