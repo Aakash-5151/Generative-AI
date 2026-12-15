@@ -1,3 +1,5 @@
+# this code solves the assignment question 1 and 3 of the fastapi assignment
+
 from fastapi import FastAPI
 import psycopg2
 from psycopg2.extras import RealDictCursor
@@ -41,3 +43,19 @@ def get_student(student_id: int):
         raise HTTPException(status_code =404, detail="Student data is not found")
 
     return student
+
+@app.delete("/stud/{student_id}")
+def delete_stud(student_id: int):
+    try:
+        conn = get_connection()
+        cursor = conn.cursor()
+        delete_query = "delete from student where id = %s"
+        cursor.execute(delete_query, (student_id,))
+        conn.commit()
+        cursor.close()
+        conn.close()
+    except Exception as e:
+        raise HTTPException(status_code= 500, detail = str(e) + "Error while deleting the student data")
+    
+    if student_id is None:
+        raise HTTPException(status_code = 404, detail = "Student data not found")

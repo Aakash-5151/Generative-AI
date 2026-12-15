@@ -45,14 +45,14 @@ async def ger_euron_data():
         items.append(euron_helper(doc))
     return items
     
-@app.put("euron/update/{id}")
-def update_euron_data(id:str, data: eurondata):
-    result = euron_data.update_one({"_id": ObjectId(id)}, {"$set": data.dict()})
+@app.put("/euron/update/{name}")
+async def update_euron_data(name:str, data: eurondata):
+    result = await euron_data.update_one({"name": name}, {"$set": data.model_dump()})
     if result.matched_count == 0:
         return {"message": "Data not found"}
     return {"message": "Data updated successfully"}
 
-@app.delete("euron/delete/{id}")
+@app.delete("/euron/delete/{id}")
 async def delete_data(id: str, data: eurondata):
     result = await euron_data.delete_one({"_id":ObjectId(id)}, {"$set": data.dict()})
     if result.matched_count == 0:

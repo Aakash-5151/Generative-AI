@@ -81,3 +81,4 @@ def update_student(student_id: int, student: Student):
     finally:
         cursor.close()
         conn.close()
+        
