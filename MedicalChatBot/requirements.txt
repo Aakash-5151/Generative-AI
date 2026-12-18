@@ -1,0 +1,8 @@
+streamlit
+fpdf
+pypdf
+langchain
+faiss-cpu
+euriai
+langchain_community
+sentence-transformers
