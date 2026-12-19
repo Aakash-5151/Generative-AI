@@ -1,1 +1,7 @@
-EURI_API_KEY="euri-e086e06b9cba1a66ead1ced83cbb1cb11470fde5ccbe7222e59e8cdd4043b8cc"
+# EURI_API_KEY="YOUR_API_KEY"
+import os
+from dotenv import load_dotenv
+
+load_dotenv
+
+EURI_API_KEY = os.getenv("EURON_API_KEY")
